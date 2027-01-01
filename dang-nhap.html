@@ -9,20 +9,19 @@
 <style>body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;padding:48px 20px;text-align:center;color:#1d2b22;background:#f4f7f4;font-size:17px}a{color:#1f6b3a;font-weight:700}</style>
 </head>
 <body>
-<p>Đang chuyển về trang Giải đáp Luật Golf…</p>
+<p>Đang đăng nhập…</p>
 <p><a id="tiep" href="https://script.google.com/macros/s/AKfycbzggyfvpE0JRRyCn3PRSRpDg49RZBeyoBoeWZjbnyZBK_BHYgreVGV1PC9YlUjSbpOZ/exec">Chạm vào đây nếu trang không tự chuyển</a></p>
 <script>
-// Zalo chuyển người dùng về đây kèm ?code=…&state=… Trang này chỉ chuyển tiếp ngay về trang chính (Apps Script),
-// không lưu và không gửi mã đi đâu khác. Trang chính đổi mã lấy đăng nhập ở phía máy chủ.
+// Bản 43: Zalo chuyển người dùng về đây kèm ?code=…&state=… Trang này chuyển ngay mã đó sang máy chủ chuyển tiếp ở Việt Nam (RELAY),
+// nơi đổi mã lấy đăng nhập. Trang này không lưu và không gửi mã đi đâu khác.
 (function () {
-  // Thử máy chủ ở Việt Nam: dán địa chỉ tệp zalo_test.php trên máy chủ thử vào giữa hai dấu nháy, ví dụ 'http://.../zalo_test.php'
-  var THU = '';
+  // Địa chỉ tệp zalo.php trên máy chủ ở Việt Nam. Đổi dòng này (và Cài đặt zalo_relay) khi đổi sang tên miền mới.
+  var RELAY = 'https://28yzr3lo39ewfp2p871wmft8zt92n9j.web000.io.vn/zalo.php';
   var TRANG = 'https://script.google.com/macros/s/AKfycbzggyfvpE0JRRyCn3PRSRpDg49RZBeyoBoeWZjbnyZBK_BHYgreVGV1PC9YlUjSbpOZ/exec';
   var q = new URLSearchParams(window.location.search);
   var code = q.get('code') || '', state = q.get('state') || '';
   var dich = TRANG;
-  if (THU && /^t[0-9a-f]{31}$/.test(state)) dich = THU + '?state=' + state + (code ? '&code=' + encodeURIComponent(code) : '');
-  else if (/^[0-9a-f]{32}$/.test(state)) dich += '?zl_state=' + state + (code ? '&zl_code=' + encodeURIComponent(code) : '&zl_loi=1');
+  if (/^[0-9a-f]{32}$/.test(state)) dich = RELAY + '?state=' + state + (code ? '&code=' + encodeURIComponent(code) : '');
   document.getElementById('tiep').setAttribute('href', dich);
   window.location.replace(dich);
 })();
