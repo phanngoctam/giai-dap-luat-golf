@@ -15,11 +15,14 @@
 // Zalo chuyển người dùng về đây kèm ?code=…&state=… Trang này chỉ chuyển tiếp ngay về trang chính (Apps Script),
 // không lưu và không gửi mã đi đâu khác. Trang chính đổi mã lấy đăng nhập ở phía máy chủ.
 (function () {
+  // Thử máy chủ ở Việt Nam: dán địa chỉ tệp zalo_test.php trên máy chủ thử vào giữa hai dấu nháy, ví dụ 'http://.../zalo_test.php'
+  var THU = '';
   var TRANG = 'https://script.google.com/macros/s/AKfycbzggyfvpE0JRRyCn3PRSRpDg49RZBeyoBoeWZjbnyZBK_BHYgreVGV1PC9YlUjSbpOZ/exec';
   var q = new URLSearchParams(window.location.search);
   var code = q.get('code') || '', state = q.get('state') || '';
   var dich = TRANG;
-  if (/^[0-9a-f]{32}$/.test(state)) dich += '?zl_state=' + state + (code ? '&zl_code=' + encodeURIComponent(code) : '&zl_loi=1');
+  if (THU && /^t[0-9a-f]{31}$/.test(state)) dich = THU + '?state=' + state + (code ? '&code=' + encodeURIComponent(code) : '');
+  else if (/^[0-9a-f]{32}$/.test(state)) dich += '?zl_state=' + state + (code ? '&zl_code=' + encodeURIComponent(code) : '&zl_loi=1');
   document.getElementById('tiep').setAttribute('href', dich);
   window.location.replace(dich);
 })();
